@@ -52,12 +52,12 @@ jobs:
             -k live 2>&1 | tee contract-report.txt
 
       - name: Upload the report
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: provider-contract-report
           path: contract-report.txt
-          retention-days: 14
+          retention-days: 1
 
       - name: Open an issue when a provider stopped parsing
         if: failure()
